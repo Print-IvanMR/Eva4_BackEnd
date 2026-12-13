@@ -1,0 +1,8 @@
+He usado la IA para que me ayude a solucionar problemas al correr la pagina.
+También la he usado para hacer las pruebas de registro en powershell,
+La ia también me ayudó a ordenar el codigo en el sentido de que me mostraba donde debería estar cada carpeta y modulos.
+Cada cosa que me daba la IA yo la revisaba antes y despues de aplicarla, también solia dar soluciones erroneas,
+las cuales tuve que corregir la mayoria, en la parte que mas me ayudó fue en el modulo de las urls.py,
+soy conciente de que la ia puede generar errores, y que por eso mismo debo revisar yo mismo lo que me da la IA,
+tambien soy conciente de que la ia puede eliminar o editar cosas que ya funcionaban, como el copilot de visual studio,
+ya que suele cambiar el codigo sin tener contexto del caso.
