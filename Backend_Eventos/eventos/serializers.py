@@ -1,5 +1,8 @@
 from rest_framework import serializers
 from .models import Categoria, Etiqueta, Evento
+from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 
 class CategoriaSerializer(serializers.ModelSerializer):
     class Meta:
@@ -84,3 +87,38 @@ class EventoSerializer(serializers.ModelSerializer):
             instance.etiquetas.set(etiquetas)
 
         return instance
+
+class RegistroSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True)
+    password2 = serializers.CharField(write_only=True)
+    email = serializers.EmailField(required=False, allow_blank=True)
+
+    class Meta:
+        model = User
+        fields = ['id', 'username', 'email', 'password', 'password2']
+
+    def validate(self, datos):
+        if datos['password'] != datos['password2']:
+            raise serializers.ValidationError({
+                'password2': ['Las contraseñas no coinciden.']
+            })
+
+        try:
+            validate_password(datos['password'])
+        except DjangoValidationError as error:
+            raise serializers.ValidationError({
+                'password': error.messages
+            })
+
+        return datos
+
+    def create(self, validated_data):
+        validated_data.pop('password2')
+        password = validated_data.pop('password')
+
+        usuario = User.objects.create_user(
+            password=password,
+            **validated_data
+        )
+
+        return usuario
